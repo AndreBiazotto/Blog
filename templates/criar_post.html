@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Início - Blog do André{% endblock %}
+
+{% block content %}
+<!-- Cabeçalho -->
+<header class="py-5 bg-light text-center border-bottom mb-4">
+    <div class="container">
+        <h1 class="fw-bold">Criar Novo Post</h1>
+        <p class="text-muted">Preencha as informações abaixo para publicar um novo artigo.</p>
+    </div>
+</header>
+
+<!-- Formulário -->
+<main class="container">
+    <div class="row">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form id="formPost" action="{{ url_for('posts.criar_post') }}" method="POST">
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label">Título do Post</label>
+                        <input type="text" id="titulo" name="titulo" class="form-control"
+                            placeholder="Digite o título do post" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="tags" class="form-label">Tags (separadas por vírgula)</label>
+                        <input type="text" id="tags" name="tags" class="form-control"
+                            placeholder="Exemplo: programação, tecnologia, Python">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="texto" class="form-label">Conteúdo</label>
+                        <textarea id="texto" name="texto" class="form-control" rows="8"
+                            placeholder="Escreva o conteúdo do post..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Salvar Post</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

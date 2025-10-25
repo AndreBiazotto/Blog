@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Início - Blog do André{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<header class="py-5 bg-light text-center border-bottom mb-4">
+    <div class="container">
+        <h1 class="fw-bold">Bem-vindo ao Meu Blog</h1>
+        <p class="text-muted">Um espaço para compartilhar ideias, estudos e experiências.</p>
+    </div>
+</header>
+<!-- Conteúdo Principal -->
+<main class="container">
+    <div class="row">
+
+        <!-- Posts -->
+        <div class="col-md-8">
+            {% for post in posts %}
+
+            <div class="card mb-4 post-card">
+                <img src="https://picsum.photos/800/300?random=1" class="card-img-top" alt="Imagem do post">
+                <div class="card-body">
+                    <h2 class="card-title">{{ post[0] }}</h2>
+                    {% for tag in post[1] %}
+                        <a href="#" class="btn btn-outline-primary btn-sm me-2">{{ tag }}</a>
+                    {% endfor %}
+                    <br><br>
+                    <a href="{{ url_for('posts.show_post', post_titulo=post[0]) }}" class="btn btn-primary">Leia mais →</a>
+                </div>
+                <div class="card-footer text-muted">Publicado em 25 de outubro de 2025 por <a href="#">André</a></div>
+            </div>
+
+            {% endfor %}
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">Sobre mim</div>
+                <div class="card-body">
+                    Sou André Rafael Souza Biazotto, estudante de Engenharia da Computação. Gosto de programar e
+                    aprender novas tecnologias.
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">Categorias</div>
+                <ul class="list-group list-group-flush">
+                    {% for categoria in categorias %}
+                        <li class="list-group-item"><a href="#">{{ categoria }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">Redes Sociais</div>
+                <div class="card-body">
+                    <a href="#" class="btn btn-outline-dark btn-sm me-2">GitHub</a>
+                    <a href="#" class="btn btn-outline-primary btn-sm me-2">LinkedIn</a>
+                    <a href="#" class="btn btn-outline-danger btn-sm">YouTube</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+{% endblock %}

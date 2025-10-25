@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Título do Post{% endblock %}
+
+{% block content %}
+
+<!-- Cabeçalho -->
+<header class="py-5 bg-light text-center border-bottom mb-4">
+  <div class="container">
+    <h1 class="fw-bold">{{ post_content['Título'] }}</h1>
+    <p class="text-muted">Publicado em {{ post_content['Data'] }} por André</p>
+  </div>
+</header>
+
+<!-- Conteúdo -->
+<main class="container">
+  <div class="row">
+
+    <!-- Post -->
+    <div class="col-md-8">
+      <img src="https://picsum.photos/900/400?random=5" alt="Imagem do Post" class="img-fluid post-img">
+      <div class="card mb-4">
+        <div class="card-header">Tags</div>
+        <div class="card-body">
+          {% for tag in post_content['Tags'] %}
+            <a href="#" class="btn btn-outline-primary btn-sm me-2">{{ tag }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <p>{{ post_content['Conteúdo'] }}</p>
+
+      <hr>
+
+      <!-- Seção de comentários -->
+      <div class="mt-5">
+        <h4>Deixe um comentário</h4>
+        <form>
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" id="nome" class="form-control" placeholder="Digite seu nome" required>
+          </div>
+          <div class="mb-3">
+            <label for="comentario" class="form-label">Comentário</label>
+            <textarea id="comentario" class="form-control" rows="3" placeholder="Escreva seu comentário..."
+              required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-md-4">
+      <div class="card mb-4">
+        <div class="card-header">Sobre mim</div>
+        <div class="card-body">
+          Sou André Rafael Souza Biazotto, estudante de Engenharia da Computação. Gosto de programar e aprender novas
+          tecnologias.
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">Categorias</div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><a href="#">Programação</a></li>
+          <li class="list-group-item"><a href="#">Machine Learning</a></li>
+          <li class="list-group-item"><a href="#">Projetos</a></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+{% endblock %}
